@@ -6,7 +6,7 @@ import os
 import time
 
 from sklearn.metrics import accuracy_score, classification_report
-from prep_data import load_data, split_data
+from src.prep_data import load_data, split_data
 
 load_dotenv()
 

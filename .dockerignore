@@ -1,6 +1,5 @@
 __pycache__/
 .git
-data/
 models/
 .venv
 .pytest_cache/

@@ -6,7 +6,7 @@ from sklearn.datasets import load_wine
 from dotenv import load_dotenv
 import os
 
-from prep_data import load_data, split_data
+from src.prep_data import load_data, split_data
 import joblib
 import time 
 # ładowanie zmiennych środowiskowych z pliku .env
