@@ -2,5 +2,7 @@ FROM python:3.11-slim
 WORKDIR /app
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
-COPY train.py prep_data.py evaluate.py .env.example ./
-CMD ["python", "train.py"]
+COPY src/ ./src/
+COPY tests/ ./tests/
+COPY conftest.py .env.example ./
+CMD ["python", "src.train.py"]
