@@ -4,7 +4,7 @@ pipeline
     {
         label 'ium-agent'
     }
-    stages 
+    stages-tra
     {
         stage('Checkout') 
         {
