@@ -26,7 +26,7 @@ pipeline
         {
             steps 
             {
-                sh 'uv run pytest'
+                sh 'uv run -m pytest'
             }
         }
         stage('Run') {
