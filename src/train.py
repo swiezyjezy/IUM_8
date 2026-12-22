@@ -41,6 +41,9 @@ pipeline_LR.fit(X_train, y_train)
 print("pomyslnie wytrenowano model")
 
 # zapisywanie wytrenowanego modelu do pliku
+if not os.path.isdir("models"):
+    os.makedirs("models")
+    
 joblib.dump(pipeline_LR, "models/logistic_regression_model.pkl")
 
 print("pomyslnie zapisano model w folderze")
