@@ -26,13 +26,13 @@ pipeline
         {
             steps 
             {
-                sh 'uv run -m pytest'
+                sh 'uv run pytest'
             }
         }
         stage('Run') {
             steps
             {
-                sh 'uv run python src/train.py'
+                sh 'uv run python -m src.train'
             }
         }
     }
