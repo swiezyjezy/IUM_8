@@ -1,11 +1,12 @@
-from functools import partial
-from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
-import joblib
-from dotenv import load_dotenv
 import os
 import time
+from functools import partial
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 
+import joblib
+from dotenv import load_dotenv
 from sklearn.metrics import accuracy_score, classification_report
+
 from src.prep_data import load_data, split_data
 
 load_dotenv()
@@ -48,7 +49,7 @@ with open(report_path, "w", encoding="utf-8") as f:
     f.write(output_content)
 
     # uruchomienie prostego serwera HTTP na porcie 8080
-port = int(os.getenv("PORT", 8080))
+port = int(os.getenv("PORT", "8080"))
 handler = partial(SimpleHTTPRequestHandler, directory=".")
 server = ThreadingHTTPServer(("0.0.0.0", port), handler)
 

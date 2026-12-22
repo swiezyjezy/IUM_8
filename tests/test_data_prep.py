@@ -1,7 +1,8 @@
 # from src.prep_data import load_data, split_data
-from src.prep_data import load_data, split_data
 import pandas as pd
 import pytest
+
+from src.prep_data import load_data, split_data
 
 
 def test_load_data():
@@ -16,7 +17,7 @@ def test_split_data_proportions():
     # oczekiwanym rozmiarze (proporcja test_size)
 
     df = load_data("data/wine.csv")
-    X_train, X_test, y_train, y_test = split_data(df, test_size=0.2, random_state=32)
+    X_train, X_test, _, _ = split_data(df, test_size=0.2, random_state=32)
 
     total_len = len(df)
     assert len(X_test) == pytest.approx(total_len * 0.2, abs=2)

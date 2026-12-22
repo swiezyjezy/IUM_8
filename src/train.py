@@ -1,14 +1,13 @@
+import os
+import time
+
+import joblib
+from dotenv import load_dotenv
+from sklearn.linear_model import LogisticRegression
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
-from sklearn.linear_model import LogisticRegression
-from sklearn.datasets import load_wine
-
-from dotenv import load_dotenv
-import os
 
 from src.prep_data import load_data, split_data
-import joblib
-import time
 
 # ładowanie zmiennych środowiskowych z pliku .env
 load_dotenv()
