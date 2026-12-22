@@ -29,6 +29,12 @@ pipeline
                 sh 'uv run pytest'
             }
         }
+        stage('Run') {
+            steps
+            {
+                sh 'uv run python src/train.py'
+            }
+        }
     }
     post 
     {
