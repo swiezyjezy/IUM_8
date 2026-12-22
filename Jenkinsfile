@@ -40,7 +40,7 @@ pipeline
     {
         success 
         {
-            archiveArtifacts artifacts: 'model.pkl'
+            archiveArtifacts artifacts: 'models/logistic_regression_model.pkl'
         }
     }
 }
