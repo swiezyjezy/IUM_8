@@ -2,7 +2,7 @@ pipeline
 {
     agent 
     {
-        label 'ium-agent'
+        docker { image 'ium-trainer:1.0' }
     }
     stages
     {
