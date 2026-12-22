@@ -8,7 +8,8 @@ import os
 
 from src.prep_data import load_data, split_data
 import joblib
-import time 
+import time
+
 # ładowanie zmiennych środowiskowych z pliku .env
 load_dotenv()
 
@@ -17,8 +18,8 @@ TEST_SIZE = float(os.getenv("TEST_SIZE"))
 RANDOM_SEED = int(os.getenv("RANDOM_SEED"))
 MODEL_TYPE = os.getenv("MODEL_TYPE")
 
-#df = load_wine(as_frame=True).frame
-#df.to_csv("data/wine.csv", index=False)
+# df = load_wine(as_frame=True).frame
+# df.to_csv("data/wine.csv", index=False)
 
 # ładowanie danych i podział na zbiory treningowy i testowy
 df = load_data(DATA_PATH)
@@ -31,10 +32,7 @@ else:
     raise ValueError(f"Unsupported model type: {MODEL_TYPE}")
 
 # tworzenie potoku przetwarzania danych i trenowanie modelu
-pipeline_LR = Pipeline([
-('scaler', StandardScaler()),
-('classifier', model)
-])
+pipeline_LR = Pipeline([("scaler", StandardScaler()), ("classifier", model)])
 
 time.sleep(5)
 

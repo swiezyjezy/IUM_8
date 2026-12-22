@@ -21,7 +21,9 @@ X_train, X_test, y_train, y_test = split_data(df, TEST_SIZE, RANDOM_SEED)
 model_path = "models/logistic_regression_model.pkl"
 for attempt in range(1, 31):
     if os.path.exists(model_path):
-        print(f" Znaleziono plik modelu na wspolnym wolumenie: {model_path}", flush=True)
+        print(
+            f" Znaleziono plik modelu na wspolnym wolumenie: {model_path}", flush=True
+        )
         break
     print(f"Czekam na plik {model_path} ({attempt}/30)...", flush=True)
     time.sleep(1)
@@ -35,9 +37,7 @@ accuracy = accuracy_score(y_test, y_pred)
 classification_report = classification_report(y_test, y_pred)
 
 output_content = (
-    f"Accuracy: {accuracy:.2f}\n\n"
-    f"Classification Report:\n"
-    f"{classification_report}"
+    f"Accuracy: {accuracy:.2f}\n\nClassification Report:\n{classification_report}"
 )
 
 print(output_content)
