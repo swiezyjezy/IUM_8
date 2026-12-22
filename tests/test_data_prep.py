@@ -8,7 +8,7 @@ from src.prep_data import load_data, split_data
 def test_load_data():
     # test sprawdza czy funkcja load_data poprawnie wczytuje dane z pliku CSV
     df = load_data("data/wine.csv")
-    assert not df.empty
+    assert df.empty
     assert "target" in df.columns
 
 

@@ -8,7 +8,6 @@ from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
 
 from src.prep_data import load_data, split_data
-from sklearn.datasets import load_wine
 
 # ładowanie zmiennych środowiskowych z pliku .env
 load_dotenv()
